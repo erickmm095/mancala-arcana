@@ -1,0 +1,1107 @@
+/* =========================
+   RESET / BASE
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Cinzel', serif;
+  color: #e2c98d;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.7)),
+    url("assets/menu-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+button {
+  font-family: 'Cinzel', serif;
+}
+
+/* =========================
+   SHARED BUTTONS
+========================= */
+
+.primary-button {
+  width: 310px;
+  padding: 14px 16px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #d7b46c;
+  cursor: pointer;
+  border: 2px solid #2a160d;
+  outline: 1px solid rgba(174, 120, 44, 0.65);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,0.35),
+      transparent 18%,
+      transparent 82%,
+      rgba(0,0,0,0.35)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.025) 0px,
+      rgba(255,255,255,0.025) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    linear-gradient(#7a1a13, #4b0e0a 50%, #220605);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 185, 92, 0.16),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.75),
+    0 5px 0 #120504,
+    0 14px 24px rgba(0, 0, 0, 0.68);
+  transition: all 0.16s ease;
+}
+
+.primary-button:hover {
+  color: #f1d28a;
+  filter: brightness(1.13);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 185, 92, 0.2),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.75),
+    0 7px 0 #120504,
+    0 0 28px rgba(130, 22, 12, 0.45),
+    0 18px 34px rgba(0, 0, 0, 0.75);
+}
+
+.primary-button:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 185, 92, 0.08),
+    0 2px 0 #120504;
+}
+
+.secondary-button {
+  position: absolute;
+  left: 28px;
+  top: 28px;
+  padding: 14px 24px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #d7b46c;
+  background: linear-gradient(#3f2a18, #1a110a);
+  border: 2px solid #2a160d;
+  outline: 1px solid rgba(174, 120, 44, 0.65);
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 185, 92, 0.12),
+    0 5px 14px rgba(0, 0, 0, 0.7);
+}
+
+.secondary-button:hover {
+  color: #f1d28a;
+  filter: brightness(1.12);
+}
+
+/* =========================
+   MAIN MENU
+========================= */
+
+.game-shell {
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-panel {
+  width: 690px;
+  min-height: 610px;
+  padding: 112px 58px 54px;
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.24)),
+    url("assets/panel-texture.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 3px solid #2c2419;
+  outline: 1px solid rgba(168, 117, 44, 0.8);
+  box-shadow:
+    0 0 0 7px rgba(12, 8, 5, 0.92),
+    0 0 0 9px rgba(95, 64, 29, 0.55),
+    0 30px 80px rgba(0, 0, 0, 0.9),
+    inset 0 0 45px rgba(0, 0, 0, 0.95),
+    inset 0 0 90px rgba(94, 52, 18, 0.14);
+}
+
+.eyebrow {
+  display: none;
+}
+
+h1 {
+  font-size: 4.65rem;
+  line-height: 0.9;
+  margin-top: 5px;
+  margin-bottom: 28px;
+  color: #c79a52;
+  text-transform: uppercase;
+  text-shadow:
+    1px 1px 0 #321c09,
+    3px 3px 0 #070403,
+    0 0 12px rgba(255, 170, 70, 0.09);
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: -18px;
+}
+
+/* =========================
+   MENU OVERLAYS
+========================= */
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(80, 35, 12, 0.18),
+      rgba(0, 0, 0, 0.88) 65%
+    ),
+    rgba(0, 0, 0, 0.78);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.menu-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.menu-modal {
+  width: 560px;
+  padding: 44px 48px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(8, 5, 3, 0.92), rgba(10, 6, 3, 0.96)),
+    radial-gradient(
+      circle at center,
+      rgba(130, 70, 20, 0.12),
+      transparent 65%
+    );
+  border: 2px solid rgba(190, 135, 52, 0.82);
+  outline: 1px solid rgba(70, 42, 18, 0.95);
+  box-shadow:
+    0 0 0 7px rgba(12, 8, 5, 0.85),
+    0 0 40px rgba(180, 92, 25, 0.22),
+    0 30px 70px rgba(0, 0, 0, 0.92),
+    inset 0 0 40px rgba(0, 0, 0, 0.88);
+  transform: translateY(24px) scale(0.95);
+  opacity: 0;
+  animation: menuModalAppear 0.45s ease forwards;
+}
+
+@keyframes menuModalAppear {
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.menu-modal h2 {
+  font-size: 2.3rem;
+  margin-bottom: 28px;
+  text-transform: uppercase;
+  color: #d8b36b;
+  text-shadow:
+    2px 2px 0 #2b1608,
+    0 0 18px rgba(255, 170, 60, 0.22);
+}
+
+.menu-modal-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.modal-button {
+  width: 320px;
+}
+
+.secondary-modal-button {
+  width: 220px;
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c9a86a;
+  cursor: pointer;
+  border: 2px solid #2a160d;
+  outline: 1px solid rgba(174, 120, 44, 0.55);
+  background: linear-gradient(#3f2a18, #1a110a);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 185, 92, 0.08),
+    0 5px 14px rgba(0, 0, 0, 0.68);
+  transition: all 0.16s ease;
+}
+
+.secondary-modal-button:hover {
+  color: #f1d28a;
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+/* =========================
+   HOW TO PLAY / OPTIONS
+========================= */
+
+.lore-modal {
+  width: 680px;
+}
+
+.rules-content {
+  text-align: left;
+  color: #c9b38b;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.rules-content p {
+  margin-bottom: 14px;
+}
+
+.rules-content ul {
+  margin: 18px 0 26px 24px;
+}
+
+.rules-content li {
+  margin-bottom: 10px;
+}
+
+.close-rules-btn {
+  display: block;
+  margin: 30px auto 0 auto;
+}
+
+.options-modal {
+  width: 620px;
+}
+
+.options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.option-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #d2bb8f;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+}
+
+.toggle-button {
+  min-width: 110px;
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid #2a160d;
+  outline: 1px solid rgba(174, 120, 44, 0.55);
+  color: #b98f53;
+  background: linear-gradient(#2a1a11, #120904);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 185, 92, 0.06),
+    0 5px 14px rgba(0, 0, 0, 0.65);
+  transition: all 0.16s ease;
+}
+
+.toggle-button.active {
+  color: #f0d28a;
+  background: linear-gradient(#7a1a13, #4b0e0a 50%, #220605);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 185, 92, 0.14),
+    0 0 16px rgba(160, 45, 18, 0.22);
+}
+
+.toggle-button:hover {
+  transform: translateY(-2px);
+}
+
+.speed-selector {
+  margin-bottom: 28px;
+}
+
+.speed-selector p {
+  margin-bottom: 14px;
+  color: #d2bb8f;
+  font-size: 0.92rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.speed-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* =========================
+   GAME BOARD SCREEN
+========================= */
+
+.game-board-screen {
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+  padding: 0 40px 40px;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.72)),
+    url("assets/board-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.top-bar {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.top-bar h2 {
+  margin-top: 120px;
+  font-size: 2.25rem;
+  text-align: center;
+  color: #c79a52;
+  text-transform: uppercase;
+  text-shadow:
+    1px 1px 0 #321c09,
+    3px 3px 0 #070403;
+}
+
+.game-message {
+  width: 620px;
+  margin: 22px auto 0;
+  padding: 12px 24px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #e3c178;
+  background: rgba(8, 5, 3, 0.72);
+  border: 1px solid rgba(168, 117, 44, 0.7);
+  box-shadow:
+    0 0 18px rgba(0, 0, 0, 0.75),
+    inset 0 0 18px rgba(0, 0, 0, 0.65);
+}
+
+.board-panel {
+  width: 1020px;
+  height: 420px;
+  margin: 95px auto 0;
+  padding: 56px 170px;
+  position: relative;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.28)),
+    url("assets/board-texture.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 3px solid #2c2419;
+  outline: 1px solid rgba(168, 117, 44, 0.8);
+  box-shadow:
+    0 0 0 7px rgba(12, 8, 5, 0.92),
+    0 30px 80px rgba(0, 0, 0, 0.9);
+}
+
+.player-label {
+  text-align: center;
+  font-size: 1rem;
+  letter-spacing: 4px;
+  color: #b98a43;
+  text-transform: uppercase;
+}
+
+.enemy-label {
+  margin-bottom: 28px;
+}
+
+.player-label-bottom {
+  margin-top: 28px;
+}
+
+.active-turn {
+  color: #f0c36a;
+  text-shadow:
+    0 0 8px rgba(255, 180, 60, 0.45),
+    0 0 16px rgba(255, 120, 30, 0.18);
+}
+
+.mancala-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pits-area {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.top-row,
+.bottom-row {
+  display: flex;
+  gap: 18px;
+}
+
+/* =========================
+   PITS / STORES
+========================= */
+
+.pit {
+  width: 98px;
+  height: 98px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  border-radius: 50%;
+  border: 3px solid #1f1209;
+  outline: 1px solid rgba(168, 117, 44, 0.55);
+  background:
+    radial-gradient(circle at 35% 35%, #4a2b16, #120904 75%);
+  cursor: pointer;
+  box-shadow:
+    inset 0 10px 18px rgba(255, 180, 80, 0.08),
+    inset 0 -12px 20px rgba(0, 0, 0, 0.8),
+    0 8px 20px rgba(0, 0, 0, 0.65);
+  transition: all 0.18s ease;
+}
+
+.pit:hover {
+  transform: translateY(-4px) scale(1.04);
+  border-color: #8c5a1f;
+  box-shadow:
+    inset 0 10px 18px rgba(255, 180, 80, 0.15),
+    inset 0 -12px 20px rgba(0, 0, 0, 0.8),
+    0 0 22px rgba(214, 141, 42, 0.25),
+    0 12px 24px rgba(0, 0, 0, 0.72);
+}
+
+.active-pit {
+  border-color: #a76a24;
+  box-shadow:
+    inset 0 10px 18px rgba(255, 180, 80, 0.12),
+    inset 0 -12px 20px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(214, 141, 42, 0.22),
+    0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+.active-pit:hover {
+  border-color: #c48732;
+  box-shadow:
+    inset 0 10px 18px rgba(255, 180, 80, 0.18),
+    inset 0 -12px 20px rgba(0, 0, 0, 0.85),
+    0 0 26px rgba(214, 141, 42, 0.35),
+    0 12px 24px rgba(0, 0, 0, 0.72);
+}
+
+.store {
+  width: 95px;
+  height: 220px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border-radius: 60px;
+  border: 3px solid #1f1209;
+  outline: 1px solid rgba(168, 117, 44, 0.55);
+  background:
+    radial-gradient(circle at 35% 35%, #4a2b16, #120904 75%);
+  color: #d8b36b;
+  font-size: 2rem;
+  font-weight: 800;
+  box-shadow:
+    inset 0 10px 18px rgba(255, 180, 80, 0.08),
+    inset 0 -12px 20px rgba(0, 0, 0, 0.8),
+    0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+.enemy-store {
+  left: 20px;
+}
+
+.player-store {
+  right: 20px;
+}
+
+/* =========================
+   REAL GEM ASSETS
+========================= */
+
+.gems {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  place-items: center;
+}
+
+.gem {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter:
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  transition: transform 0.18s ease;
+}
+
+.pit:hover .gem {
+  transform: scale(1.08);
+}
+
+.pit-count {
+  position: absolute;
+  bottom: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: rgba(255, 220, 160, 0.9);
+  text-shadow:
+    0 0 6px rgba(0, 0, 0, 0.95);
+}
+
+.store-gems {
+  position: relative;
+  width: 64px;
+  height: 82px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.store-gems .gem {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+}
+
+.store-gems .gem:nth-child(1) { left: 10px; top: 6px; }
+.store-gems .gem:nth-child(2) { left: 30px; top: 4px; }
+.store-gems .gem:nth-child(3) { left: 18px; top: 22px; }
+.store-gems .gem:nth-child(4) { left: 40px; top: 24px; }
+.store-gems .gem:nth-child(5) { left: 8px; top: 42px; }
+.store-gems .gem:nth-child(6) { left: 30px; top: 44px; }
+.store-gems .gem:nth-child(7) { left: 20px; top: 60px; }
+.store-gems .gem:nth-child(8) { left: 42px; top: 58px; }
+
+.store-count {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #d8b36b;
+  text-shadow:
+    1px 1px 0 #321c09,
+    0 0 12px rgba(255, 180, 70, 0.18);
+}
+
+.moving-gem {
+  position: fixed !important;
+  width: 24px !important;
+  height: 24px !important;
+  z-index: 99999;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.2))
+    drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6));
+}
+
+/* =========================
+   END GAME OVERLAY
+========================= */
+
+.end-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(70, 30, 10, 0.25),
+      rgba(0, 0, 0, 0.86) 65%
+    ),
+    rgba(0, 0, 0, 0.78);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.end-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.end-panel {
+  width: 560px;
+  padding: 48px 54px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(8, 5, 3, 0.88), rgba(10, 6, 3, 0.94)),
+    radial-gradient(
+      circle at center,
+      rgba(130, 70, 20, 0.18),
+      transparent 65%
+    );
+  border: 2px solid rgba(190, 135, 52, 0.85);
+  outline: 1px solid rgba(70, 42, 18, 0.95);
+  box-shadow:
+    0 0 0 7px rgba(12, 8, 5, 0.85),
+    0 0 45px rgba(180, 92, 25, 0.28),
+    0 35px 80px rgba(0, 0, 0, 0.92),
+    inset 0 0 40px rgba(0, 0, 0, 0.85);
+  transform: translateY(24px) scale(0.94);
+  opacity: 0;
+  animation: endPanelAppear 0.65s ease forwards;
+}
+
+@keyframes endPanelAppear {
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.end-title {
+  font-size: 3.3rem;
+  line-height: 1;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  color: #d8b36b;
+  text-shadow:
+    2px 2px 0 #2b1608,
+    0 0 22px rgba(255, 170, 60, 0.28);
+}
+
+.end-title.victory {
+  color: #e6c878;
+  text-shadow:
+    2px 2px 0 #2b1608,
+    0 0 28px rgba(255, 200, 90, 0.38);
+}
+
+.end-title.defeat {
+  color: #c94d3f;
+  text-shadow:
+    2px 2px 0 #250605,
+    0 0 30px rgba(180, 30, 20, 0.42);
+}
+
+.end-title.draw {
+  color: #bfa36f;
+}
+
+.end-score {
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: #d8c091;
+  margin-bottom: 28px;
+}
+
+.end-message {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #bfae8c;
+  margin-bottom: 34px;
+}
+
+.end-actions {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.end-button {
+  min-width: 180px;
+  padding: 14px 18px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #d7b46c;
+  cursor: pointer;
+  border: 2px solid #2a160d;
+  outline: 1px solid rgba(174, 120, 44, 0.65);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,0.35),
+      transparent 18%,
+      transparent 82%,
+      rgba(0,0,0,0.35)
+    ),
+    linear-gradient(#7a1a13, #4b0e0a 50%, #220605);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 185, 92, 0.16),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.75),
+    0 5px 0 #120504,
+    0 14px 24px rgba(0, 0, 0, 0.68);
+  transition: all 0.16s ease;
+}
+
+.end-button:hover {
+  color: #f1d28a;
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+/* =========================
+   AMBIENT FX
+========================= */
+
+.ambient-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-panel,
+.board-panel,
+.top-bar,
+.game-message {
+  position: relative;
+  z-index: 4;
+}
+
+.ember {
+  position: absolute;
+  bottom: -30px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 145, 45, 0.78);
+  box-shadow:
+    0 0 8px rgba(255, 120, 35, 0.7),
+    0 0 18px rgba(255, 70, 20, 0.25);
+  animation: emberRise linear infinite;
+  opacity: 0;
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.5);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.7;
+  }
+
+  80% {
+    opacity: 0.35;
+  }
+
+  100% {
+    transform: translateY(-120vh) translateX(50px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.magic-dust {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(220, 180, 100, 0.42);
+  box-shadow:
+    0 0 10px rgba(220, 180, 100, 0.35);
+  animation: dustFloat ease-in-out infinite;
+  opacity: 0.45;
+}
+
+@keyframes dustFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0.18;
+  }
+
+  50% {
+    transform: translate(18px, -24px) scale(1.2);
+    opacity: 0.5;
+  }
+}
+
+/* =========================
+   RESPONSIVE SAFETY
+========================= */
+
+@media (max-width: 1400px) {
+  .board-panel {
+    transform: scale(0.9);
+    transform-origin: center;
+  }
+}
+
+/* =========================
+   RIVAL SELECTION CARDS
+========================= */
+
+.rival-select-modal {
+  width: 1120px;
+  padding: 42px 48px;
+}
+
+.rival-select-modal h2 {
+  margin-bottom: 10px;
+}
+
+.rival-subtitle {
+  margin-bottom: 30px;
+  color: #bfae8c;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.rival-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.rival-card {
+  position: relative;
+  min-height: 470px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid rgba(174, 120, 44, 0.55);
+  outline: 1px solid rgba(45, 25, 10, 0.95);
+  background: rgba(8, 5, 3, 0.95);
+  box-shadow:
+    0 0 0 5px rgba(12, 8, 5, 0.85),
+    0 22px 48px rgba(0, 0, 0, 0.75),
+    inset 0 0 30px rgba(0, 0, 0, 0.85);
+  transition: all 0.22s ease;
+}
+
+.rival-card img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: brightness(0.82) contrast(1.08);
+  transition: all 0.25s ease;
+}
+
+.rival-card-content {
+  padding: 18px 18px 22px;
+  background:
+    linear-gradient(rgba(8, 5, 3, 0.75), rgba(8, 5, 3, 0.96));
+}
+
+.rival-card h3 {
+  margin-bottom: 10px;
+  color: #d8b36b;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.rival-card p {
+  color: #bfae8c;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.rival-card:hover {
+  transform: translateY(-8px) scale(1.025);
+  border-color: rgba(225, 170, 75, 0.9);
+}
+
+.rival-card:hover img {
+  filter: brightness(1) contrast(1.12);
+}
+
+.rival-card.apprentice:hover {
+  box-shadow:
+    0 0 0 5px rgba(12, 8, 5, 0.85),
+    0 0 34px rgba(40, 220, 120, 0.28),
+    0 24px 56px rgba(0, 0, 0, 0.82);
+}
+
+.rival-card.sorcerer:hover {
+  box-shadow:
+    0 0 0 5px rgba(12, 8, 5, 0.85),
+    0 0 34px rgba(240, 145, 35, 0.3),
+    0 24px 56px rgba(0, 0, 0, 0.82);
+}
+
+.rival-card.archmage:hover {
+  box-shadow:
+    0 0 0 5px rgba(12, 8, 5, 0.85),
+    0 0 38px rgba(210, 35, 45, 0.38),
+    0 24px 56px rgba(0, 0, 0, 0.86);
+}
+
+/* =========================
+   SIDE DUELIST CARDS
+========================= */
+
+.duel-layout {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 82px;
+}
+
+.duel-layout .board-panel {
+  margin: 0;
+}
+
+.duelist-card {
+  width: 150px;
+  height: 260px;
+  padding: 8px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(8, 5, 3, 0.82), rgba(8, 5, 3, 0.96));
+  border: 2px solid rgba(174, 120, 44, 0.6);
+  outline: 1px solid rgba(45, 25, 10, 0.95);
+  box-shadow:
+    0 0 0 5px rgba(12, 8, 5, 0.75),
+    0 18px 38px rgba(0, 0, 0, 0.75),
+    inset 0 0 28px rgba(0, 0, 0, 0.85);
+  opacity: 0.88;
+  transition: all 0.28s ease;
+}
+
+.duelist-card img {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border: 1px solid rgba(174, 120, 44, 0.45);
+  filter: brightness(0.92) contrast(1.08);
+}
+
+.duelist-name {
+  margin-top: 10px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #d8b36b;
+  line-height: 1.25;
+}
+
+.duelist-card.active-duelist {
+  opacity: 1;
+  transform: translateY(-4px);
+}
+
+.enemy-duelist.active-duelist {
+  box-shadow:
+    0 0 0 5px rgba(12, 8, 5, 0.75),
+    0 0 28px rgba(190, 60, 45, 0.32),
+    0 18px 42px rgba(0, 0, 0, 0.82);
+}
+
+.player-duelist.active-duelist {
+  box-shadow:
+    0 0 0 5px rgba(12, 8, 5, 0.75),
+    0 0 28px rgba(70, 150, 255, 0.32),
+    0 18px 42px rgba(0, 0, 0, 0.82);
+}
+
+/* =========================
+   CINEMATIC PAGE TRANSITION
+========================= */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, rgba(120, 65, 18, 0.18), transparent 35%),
+    rgba(0, 0, 0, 0.96);
+  opacity: 0;
+  transition: opacity 1.05s ease;
+}
+
+.page-transition.show {
+  opacity: 1;
+}
+
+.page-transition::after {
+  content: "Mancala Arcana";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #d8b36b;
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 18px rgba(255, 185, 80, 0.28),
+    2px 2px 0 #1a0c05;
+  opacity: 0;
+  transition: opacity 0.35s ease 0.18s;
+}
+
+.page-transition.show::after {
+  opacity: 1;
+}
+
+.game-options-button {
+  left: auto;
+  right: 28px;
+  top: 28px;
+}

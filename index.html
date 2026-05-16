@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mancala Arcana</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <main class="game-shell">
+    <section class="hero-panel">
+      <p class="eyebrow">Juego de estrategia ancestral</p>
+      <h1>Mancala Arcana</h1>
+
+      <div class="menu-buttons">
+        <button class="primary-button" id="newGameBtn">
+          Nueva partida
+        </button>
+
+        <button class="primary-button" id="howToPlayBtn">
+          Cómo jugar
+        </button>
+
+        <button class="primary-button" id="optionsBtn">
+          Opciones
+        </button>
+
+        <button class="primary-button" id="exitBtn">
+          Salir
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       NEW GAME MODAL
+  ========================= -->
+
+  <div class="menu-overlay" id="newGameOverlay">
+    <div class="menu-modal">
+      <h2>Elige tu destino</h2>
+
+      <div class="menu-modal-buttons">
+        <button class="primary-button modal-button" id="vsAiBtn">
+          ⚔ Contra la IA
+        </button>
+
+        <button class="primary-button modal-button" id="vsLocalBtn">
+          🜂 Duelo local
+        </button>
+
+        <button class="secondary-modal-button" data-close="newGameOverlay">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       DIFFICULTY MODAL
+  ========================= -->
+
+  <div class="menu-overlay" id="difficultyOverlay">
+  <div class="menu-modal rival-select-modal">
+    <h2>Elige a tu adversario</h2>
+    <p class="rival-subtitle">Cada rival domina la Mancala de forma distinta.</p>
+
+    <div class="rival-cards">
+
+      <button class="rival-card apprentice difficulty-btn" data-difficulty="easy">
+        <img src="assets/characters/aprendiz-arcano.png" alt="Aprendiz Arcano">
+        <div class="rival-card-content">
+          <h3>Aprendiz Arcano</h3>
+          <p>“Aún camino el sendero del conocimiento... pero no subestimes mi ambición.”</p>
+        </div>
+      </button>
+
+      <button class="rival-card sorcerer difficulty-btn" data-difficulty="medium">
+        <img src="assets/characters/hechicero-del-circulo.png" alt="Hechicero del Círculo">
+        <div class="rival-card-content">
+          <h3>Hechicero del Círculo</h3>
+          <p>“Cada gema que tocas ya forma parte de mi conjuro.”</p>
+        </div>
+      </button>
+
+      <button class="rival-card archmage difficulty-btn" data-difficulty="hard">
+        <img src="assets/characters/archimago-eterno.png" alt="Archimago Eterno">
+        <div class="rival-card-content">
+          <h3>Archimago Eterno</h3>
+          <p>“Tu turno solo retrasa lo inevitable.”</p>
+        </div>
+      </button>
+
+    </div>
+
+    <button class="secondary-modal-button" data-close="difficultyOverlay">
+      Atrás
+    </button>
+  </div>
+</div>
+
+  <!-- =========================
+       HOW TO PLAY
+  ========================= -->
+
+  <div class="menu-overlay" id="howToPlayOverlay">
+    <div class="menu-modal lore-modal">
+      <h2>Cómo jugar</h2>
+
+      <div class="rules-content">
+        <p>
+          Cada jugador controla seis pozos y una Mancala.
+        </p>
+
+        <p>
+          El objetivo es recolectar más gemas que tu rival.
+        </p>
+
+        <ul>
+          <li>Elige un pozo de tu lado del tablero.</li>
+          <li>Las gemas se distribuyen una a una.</li>
+          <li>Si la última gema cae en tu Mancala, juegas otra vez.</li>
+          <li>Si cae en un pozo vacío de tu lado, capturas gemas opuestas.</li>
+          <li>Cuando un lado queda vacío, termina la partida.</li>
+        </ul>
+
+        <button class="primary-button modal-button close-rules-btn">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       OPTIONS
+  ========================= -->
+
+  <div class="menu-overlay" id="optionsOverlay">
+    <div class="menu-modal options-modal">
+      <h2>Opciones Arcanas</h2>
+
+      <div class="options-group">
+
+        <div class="option-row">
+          <span>Música</span>
+          <button class="toggle-button active" id="musicToggle">ON</button>
+        </div>
+
+        <div class="option-row">
+          <span>Efectos</span>
+          <button class="toggle-button active" id="sfxToggle">ON</button>
+        </div>
+
+        <div class="option-row">
+          <span>FX Ambientales</span>
+          <button class="toggle-button active" id="fxToggle">ON</button>
+        </div>
+
+        <div class="option-row">
+          <span>Animaciones</span>
+          <button class="toggle-button active" id="animationsToggle">ON</button>
+        </div>
+
+      </div>
+
+      <div class="speed-selector">
+        <p>Velocidad</p>
+
+        <div class="speed-buttons">
+          <button class="toggle-button active speed-btn" data-speed="normal">
+            Normal
+          </button>
+
+          <button class="toggle-button speed-btn" data-speed="fast">
+            Rápida
+          </button>
+        </div>
+      </div>
+
+      <button class="secondary-modal-button" data-close="optionsOverlay">
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================
+       EXIT
+  ========================= -->
+
+  <div class="menu-overlay" id="exitOverlay">
+    <div class="menu-modal">
+      <h2>¿Abandonar el santuario?</h2>
+
+      <div class="menu-modal-buttons">
+        <button class="primary-button modal-button" id="confirmExitBtn">
+          Sí
+        </button>
+
+        <button class="secondary-modal-button" data-close="exitOverlay">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "mancala-arcana",
+  "productName": "Mancala Arcana",
+  "version": "1.0.0",
+  "description": "Premium dark fantasy Mancala game",
+  "main": "main.js",
+  "author": "Erick Marin",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^38.1.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.erick.mancalaarcana",
+    "productName": "Mancala Arcana",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    }
+  }
+}

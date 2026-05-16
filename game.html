@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mancala Arcana - Partida</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="game-board-screen">
+
+    <div class="top-bar">
+      <button class="secondary-button" id="backMenuBtn">
+        ← Menú
+      </button>
+
+      <button class="secondary-button game-options-button" id="gameOptionsBtn">
+        ⚙ Opciones
+      </button>
+
+      <h2>Mancala Arcana</h2>
+    </div>
+
+    <div class="game-message" id="gameMessage">
+      Tu turno. Elige un pozo de tu fila.
+    </div>
+
+    <div class="duel-layout">
+
+      <aside class="duelist-card enemy-duelist" id="enemyDuelist">
+        <img id="enemyPortrait" src="assets/characters/hechicero-del-circulo.png" alt="Rival">
+        <div class="duelist-name" id="enemyDuelistName">Rival</div>
+      </aside>
+
+      <div class="board-panel">
+
+        <div class="player-label enemy-label" id="enemyLabel">Rival</div>
+
+        <div class="mancala-layout">
+
+          <div class="store enemy-store" id="enemyStore">0</div>
+
+          <div class="pits-area">
+            <div class="top-row" id="topRow"></div>
+            <div class="bottom-row" id="bottomRow"></div>
+          </div>
+
+          <div class="store player-store" id="playerStore">0</div>
+
+        </div>
+
+        <div class="player-label player-label-bottom active-turn" id="playerLabel">
+          Jugador
+        </div>
+
+      </div>
+
+      <aside class="duelist-card player-duelist" id="playerDuelist">
+        <img src="assets/characters/player.png" alt="Campeón Arcano">
+        <div class="duelist-name">Campeón Arcano</div>
+      </aside>
+
+    </div>
+
+  </div>
+
+  <div class="menu-overlay" id="optionsOverlay">
+    <div class="menu-modal options-modal">
+      <h2>Opciones Arcanas</h2>
+
+      <div class="options-group">
+
+        <div class="option-row">
+          <span>Música</span>
+          <button class="toggle-button active" id="musicToggle">ON</button>
+        </div>
+
+        <div class="option-row">
+          <span>Efectos</span>
+          <button class="toggle-button active" id="sfxToggle">ON</button>
+        </div>
+
+        <div class="option-row">
+          <span>FX Ambientales</span>
+          <button class="toggle-button active" id="fxToggle">ON</button>
+        </div>
+
+        <div class="option-row">
+          <span>Animaciones</span>
+          <button class="toggle-button active" id="animationsToggle">ON</button>
+        </div>
+
+      </div>
+
+      <div class="speed-selector">
+        <p>Velocidad</p>
+
+        <div class="speed-buttons">
+          <button class="toggle-button active speed-btn" data-speed="normal">
+            Normal
+          </button>
+
+          <button class="toggle-button speed-btn" data-speed="fast">
+            Rápida
+          </button>
+        </div>
+      </div>
+
+      <button class="secondary-modal-button" data-close="optionsOverlay">
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
